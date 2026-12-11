@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Unexposed | Kalsubai Summit Trek</title>
+    <style>
+        :root {
+            --navy: #0a2342;
+            --navy-dark: #061529;
+            --sky: #1e88e5;
+            --gold: #f5b727;
+            --gold-hover: #e0a315;
+            --saffron: #ff6b2b;
+            --light-bg: #f4f7fb;
+            --white: #ffffff;
+            --text-dark: #1a2433;
+            --text-muted: #526075;
+            --whatsapp: #25d366;
+            --whatsapp-dark: #1ebe5d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--navy-dark);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--navy-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            border: 2px solid var(--white);
+        }
+
+        .brand-text h1 {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand-text span {
+            font-size: 0.7rem;
+            color: var(--gold);
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #15437d 100%);
+            color: var(--white);
+            padding: 4.5rem 5% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-emblem {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: var(--white);
+            border: 5px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            padding: 0.5rem;
+        }
+
+        .hero-emblem svg {
+            width: 135px;
+            height: 135px;
+        }
+
+        .tagline-pill {
+            display: inline-block;
+            background: rgba(245, 183, 39, 0.18);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.15rem;
+            color: #d6e4f7;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.4rem;
+            border-radius: 12px;
+            min-width: 160px;
+        }
+
+        .highlight-box .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            letter-spacing: 0.8px;
+            display: block;
+        }
+
+        .highlight-box .value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: transform 0.15s, background-color 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--navy-dark);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255,255,255,0.12);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3.5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title span {
+            color: var(--sky);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title h3 {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-top: 0.25rem;
+        }
+
+        /* Overview & Inclusions Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 18px rgba(10, 35, 66, 0.06);
+            border: 1px solid #e3ebf5;
+        }
+
+        .card h4 {
+            font-size: 1.25rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.55rem 0;
+            border-bottom: 1px solid #eef3f9;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.98rem;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: #16a34a;
+            font-weight: 900;
+        }
+
+        .cross-icon {
+            color: #dc2626;
+            font-weight: 900;
+        }
+
+        /* Train Pickup Schedule */
+        .train-banner {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .train-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding-bottom: 1rem;
+        }
+
+        .train-header h4 {
+            font-size: 1.35rem;
+            color: var(--gold);
+        }
+
+        .train-badge {
+            background: var(--sky);
+            color: var(--white);
+            padding: 0.35rem 0.9rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .station-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+        }
+
+        .station-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .station-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+        }
+
+        .station-time {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .station-note {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            margin-top: 0.25rem;
+        }
+
+        /* Itinerary Timeline */
+        .itinerary-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .day-box {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 18px rgba(10, 35, 66, 0.06);
+            border-top: 5px solid var(--sky);
+        }
+
+        .day-box.day-two {
+            border-top-color: var(--saffron);
+        }
+
+        .day-box h4 {
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 1.25rem;
+        }
+
+        .timeline {
+            border-left: 3px solid #d0dff0;
+            padding-left: 1.25rem;
+            margin-left: 0.4rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -1.62rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--navy);
+            border: 2px solid var(--gold);
+        }
+
+        .time-tag {
+            font-weight: 800;
+            color: var(--sky);
+            font-size: 0.92rem;
+            display: block;
+        }
+
+        .day-two .time-tag {
+            color: var(--saffron);
+        }
+
+        .event-desc {
+            color: var(--text-dark);
+            font-size: 0.96rem;
+        }
+
+        /* Interactive Checklist */
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 0.85rem;
+        }
+
+        .check-item {
+            background: var(--white);
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #dce6f2;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.15s;
+        }
+
+        .check-item:hover {
+            background: #eef5fc;
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--navy);
+            cursor: pointer;
+        }
+
+        .check-item.checked span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Contacts Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.75rem;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(10, 35, 66, 0.06);
+            border: 1px solid #e3ebf5;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.85rem;
+        }
+
+        .contact-card h4 {
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-role {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.6rem;
+        }
+
+        .phone-display {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 0.65rem;
+        }
+
+        .contact-actions a {
+            flex: 1;
+            padding: 0.65rem 0.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: opacity 0.2s;
+        }
+
+        .contact-actions a:hover {
+            opacity: 0.9;
+        }
+
+        .btn-call {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-wa {
+            background: var(--whatsapp);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-dark);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2.2rem 5%;
+            margin-top: 2rem;
+        }
+
+        footer strong {
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-top: 0.4rem;
+        }
+
+        @media (max-width: 680px) {
+            nav {
+                display: none;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand">
+            <div class="brand-badge">TU</div>
+            <div class="brand-text">
+                <h1>The Unexposed</h1>
+                <span>The Area Which Not Exposed Till Now</span>
+            </div>
+        </a>
+        <nav>
+            <a href="#details">Details</a>
+            <a href="#pickup">Train Pickup</a>
+            <a href="#itinerary">Itinerary</a>
+            <a href="#carry">Checklist</a>
+            <a href="#contact">Book Now</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-emblem" title="The Unexposed - Kalsubai Summit">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="94" fill="#ffffff" stroke="#0a2342" stroke-width="5"/>
+                <circle cx="132" cy="68" r="24" fill="#f5b727"/>
+                <polygon points="85,130 135,75 182,130" fill="#1e88e5"/>
+                <polygon points="135,75 122,92 130,90 135,98 142,89 148,92" fill="#ffffff"/>
+                <path d="M22,132 Q75,105 130,132 L178,132 L22,132 Z" fill="#0a2342"/>
+                <rect x="136" y="114" width="18" height="14" fill="#ff6b2b" stroke="#0a2342" stroke-width="1.5"/>
+                <path d="M135,114 Q145,103 155,114 Z" fill="#f5b727" stroke="#0a2342" stroke-width="1.5"/>
+                <line x1="158" y1="128" x2="158" y2="104" stroke="#0a2342" stroke-width="2"/>
+                <polygon points="158,104 170,108 158,112" fill="#ff6b2b"/>
+                <text x="100" y="34" font-family="Arial, sans-serif" font-size="13" font-weight="900" fill="#0a2342" text-anchor="middle">★ KALSUBAI SUMMIT ★</text>
+                <text x="100" y="155" font-family="Arial, sans-serif" font-size="19" font-weight="900" fill="#0a2342" text-anchor="middle">THE UNEXPOSED</text>
+                <text x="100" y="168" font-family="Arial, sans-serif" font-size="6.5" font-weight="700" fill="#0a2342" text-anchor="middle">THE AREA WHICH NOT EXPOSED TILL NOW</text>
+            </svg>
+        </div>
+
+        <div class="tagline-pill">The Area Which Not Exposed Till Now</div>
+        <h2>Kalsubai Summit &amp; Mata Kalsubai Mandir</h2>
+        <p class="subtitle">Conquer Maharashtra's highest peak (5,400 ft) under the starry night sky and witness a breathtaking Sahyadri sunrise from the sacred summit temple.</p>
+
+        <div class="hero-highlights">
+            <div class="highlight-box">
+                <span class="label">Trek Dates</span>
+                <span class="value">20–21 Dec 2026</span>
+            </div>
+            <div class="highlight-box">
+                <span class="label">Mumbai to Mumbai</span>
+                <span class="value">₹1,400 /-</span>
+            </div>
+            <div class="highlight-box">
+                <span class="label">Elevation</span>
+                <span class="value">5,400 ft</span>
+            </div>
+            <div class="highlight-box">
+                <span class="label">Difficulty</span>
+                <span class="value">Easy to Medium</span>
+            </div>
+        </div>
+
+        <div class="cta-group">
+            <a href="#contact" class="btn btn-gold">Book Your Slot Now</a>
+            <a href="#itinerary" class="btn btn-outline">View Full Itinerary</a>
+        </div>
+    </section>
+
+    <div class="container" id="details">
+        <div class="section-title">
+            <span>Package Overview</span>
+            <h3>What's Included in ₹1,400</h3>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h4>✅ Package Inclusions</h4>
+                <ul class="feature-list">
+                    <li><span class="check-icon">✔</span> <strong>Mumbai to Mumbai Travel:</strong> Local train ticket &amp; Kasara to Bari base village jeep transfer.</li>
+                    <li><span class="check-icon">✔</span> <strong>Morning Refreshment:</strong> 1 Hot Tea &amp; Breakfast at Bari base village after descent.</li>
+                    <li><span class="check-icon">✔</span> <strong>Afternoon Meal:</strong> Traditional Unlimited Village Lunch before return journey.</li>
+                    <li><span class="check-icon">✔</span> <strong>Safety &amp; Guidance:</strong> Experienced trek leaders, certified guide &amp; basic first aid support.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>🏔️ Trek Highlights</h4>
+                <ul class="feature-list">
+                    <li><span class="check-icon">★</span> <strong>Highest Peak in Maharashtra:</strong> Stand at 1,646 meters (5,400 ft) above sea level.</li>
+                    <li><span class="check-icon">★</span> <strong>Mata Kalsubai Mandir:</strong> Seek blessings at the iconic summit shrine above the clouds.</li>
+                    <li><span class="check-icon">★</span> <strong>Iron Ladders &amp; Night Trail:</strong> Thrilling night climb with panoramic views of Bhandardara dam.</li>
+                    <li><span class="check-icon">★</span> <strong>Golden Sunrise:</strong> 360-degree view of Alang, Madan, Kulang, Ratangad &amp; Harishchandragad.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Train Pickup Section -->
+        <div class="train-banner" id="pickup">
+            <div class="train-header">
+                <div>
+                    <h4>🚆 Mumbai Pickup Schedule (20 Dec 2026)</h4>
+                    <p style="font-size: 0.9rem; color: #cbd5e1;">Board the designated Kasara Semi-Fast Local Train on time. Missing the train means missing the trek.</p>
+                </div>
+                <div class="train-badge">Train No. 95417 (CSMT – Kasara)</div>
+            </div>
+
+            <div class="station-grid">
+                <div class="station-card">
+                    <div class="station-name">Dadar</div>
+                    <div class="station-time">6:43 PM</div>
+                    <div class="station-note">Pickup Point 1</div>
+                </div>
+                <div class="station-card">
+                    <div class="station-name">Ghatkopar</div>
+                    <div class="station-time">6:54 PM</div>
+                    <div class="station-note">Pickup Point 2</div>
+                </div>
+                <div class="station-card">
+                    <div class="station-name">Thane</div>
+                    <div class="station-time">7:09 PM</div>
+                    <div class="station-note">Pickup Point 3</div>
+                </div>
+                <div class="station-card">
+                    <div class="station-name">Kalyan</div>
+                    <div class="station-time">7:34 PM</div>
+                    <div class="station-note">Pickup Point 4</div>
+                </div>
+                <div class="station-card">
+                    <div class="station-name">Kasara</div>
+                    <div class="station-time">8:46 PM</div>
+                    <div class="station-note">Assembly &amp; Jeep Transfer</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Itinerary Section -->
+    <div class="container" id="itinerary" style="padding-top: 0;">
+        <div class="section-title">
+            <span>Schedule</span>
+            <h3>Hour-by-Hour Trek Itinerary</h3>
+        </div>
+
+        <div class="itinerary-wrapper">
+            <div class="day-box">
+                <h4>Day 1: Saturday, 20 December 2026</h4>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="time-tag">6:43 PM – 7:34 PM</span>
+                        <div class="event-desc">Board <strong>Train No. 95417</strong> from Dadar (6:43 PM), Ghatkopar (6:54 PM), Thane (7:09 PM), or Kalyan (7:34 PM).</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-tag">8:46 PM</span>
+                        <div class="event-desc">Arrive at <strong>Kasara Railway Station</strong>, meet The Unexposed trek leaders, and board local jeeps.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-tag">10:30 PM</span>
+                        <div class="event-desc">Reach <strong>Bari Base Village</strong>, freshen up, and attend a short safety briefing &amp; group introduction.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-box day-two">
+                <h4>Day 2: Sunday, 21 December 2026</h4>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="time-tag">12:00 AM</span>
+                        <div class="event-desc">Begin the night ascent toward Kalsubai Summit under the stars.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-tag">4:30 AM</span>
+                        <div class="event-desc">Reach <strong>Kalsubai Summit (5,400 ft)</strong>, visit <strong>Mata Kalsubai Mandir</strong>, and rest before sunrise.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-tag">6:30 AM</span>
+                        <div class="event-desc">Witness the golden sunrise over the Sahyadri mountains and capture group photos.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-tag">7:30 AM</span>
+                        <div class="event-desc">Start descending back toward Bari base village.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-tag">10:30 AM</span>
+                        <div class="event-desc">Reach base village and enjoy hot <strong>Tea &amp; Breakfast</strong>.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-tag">12:30 PM</span>
+                        <div class="event-desc">Relish a hearty traditional <strong>Village Lunch</strong> and relax.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-tag">2:00 PM – 3:30 PM</span>
+                        <div class="event-desc">Board return jeeps to Kasara Station (2:00 PM) and catch the return local train to Mumbai (3:30 PM).</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Things to Carry -->
+    <div class="container" id="carry" style="padding-top: 0;">
+        <div class="section-title">
+            <span>Be Prepared</span>
+            <h3>Interactive Things-to-Carry Checklist</h3>
+        </div>
+        <div class="checklist-grid" id="checklist">
+            <label class="check-item"><input type="checkbox"><span>Good Grip Trekking / Sports Shoes</span></label>
+            <label class="check-item"><input type="checkbox"><span>Torch / Headlamp (Mandatory)</span></label>
+            <label class="check-item"><input type="checkbox"><span>2 Litres Drinking Water</span></label>
+            <label class="check-item"><input type="checkbox"><span>Warm Jacket / Winter Layer</span></label>
+            <label class="check-item"><input type="checkbox"><span>Dry Snacks, Energy Bars &amp;ORS</span></label>
+            <label class="check-item"><input type="checkbox"><span>Personal Medicines &amp; ID Proof</span></label>
+            <label class="check-item"><input type="checkbox"><span>Extra Pair of Socks &amp; Napkin</span></label>
+            <label class="check-item"><input type="checkbox"><span>Backpack (Avoid Sling Bags)</span></label>
+        </div>
+    </div>
+
+    <!-- Contact & Booking Section -->
+    <div class="container" id="contact" style="padding-top: 0;">
+        <div class="section-title">
+            <span>Reserve Your Spot</span>
+            <h3>Contact Trek Leaders (Call &amp; WhatsApp)</h3>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="avatar">G</div>
+                <h4>Ganesh</h4>
+                <div class="contact-role">Trek Organizer</div>
+                <div class="phone-display">+91 82379 27797</div>
+                <div class="contact-actions">
+                    <a href="tel:+918237927797" class="btn-call">📞 Call</a>
+                    <a href="https://wa.me/918237927797?text=Hi%20Ganesh%2C%20I%20want%20to%20book%20the%20Kalsubai%20Summit%20Trek%20(20-21%20Dec%202026)%20with%20The%20Unexposed." target="_blank" rel="noopener" class="btn-wa">💬 WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <div class="avatar">A</div>
+                <h4>Aditya</h4>
+                <div class="contact-role">Trek Organizer</div>
+                <div class="phone-display">+91 98676 15935</div>
+                <div class="contact-actions">
+                    <a href="tel:+919867615935" class="btn-call">📞 Call</a>
+                    <a href="https://wa.me/919867615935?text=Hi%20Aditya%2C%20I%20want%20to%20book%20the%20Kalsubai%20Summit%20Trek%20(20-21%20Dec%202026)%20with%20The%20Unexposed." target="_blank" rel="noopener" class="btn-wa">💬 WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <div class="avatar">S</div>
+                <h4>Satyam</h4>
+                <div class="contact-role">Trek Organizer</div>
+                <div class="phone-display">+91 77386 02186</div>
+                <div class="contact-actions">
+                    <a href="tel:+917738602186" class="btn-call">📞 Call</a>
+                    <a href="https://wa.me/917738602186?text=Hi%20Satyam%2C%20I%20want%20to%20book%20the%20Kalsubai%20Summit%20Trek%20(20-21%20Dec%202026)%20with%20The%20Unexposed." target="_blank" rel="noopener" class="btn-wa">💬 WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <strong>THE UNEXPOSED</strong>
+        <p>The Area Which Not Exposed Till Now • Kalsubai Summit &amp; Mata Kalsubai Mandir Trek</p>
+        <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.75rem;">© 2026 The Unexposed Treks. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.check-item input[type="checkbox"]').forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    this.parentElement.classList.add('checked');
+                } else {
+                    this.parentElement.classList.remove('checked');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
